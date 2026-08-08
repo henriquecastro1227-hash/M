@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uma pergunta para você ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #c77dff);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hearts span {
+      position: fixed;
+      bottom: -30px;
+      font-size: 25px;
+      animation: subir 7s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      width: min(90%, 600px);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 30px;
+      padding: 45px 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      animation: aparecer 1s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    h1 {
+      font-size: clamp(30px, 8vw, 48px);
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 19px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .question {
+      font-size: 23px;
+      font-weight: bold;
+      margin: 25px 0;
+    }
+
+    button {
+      border: none;
+      border-radius: 50px;
+      padding: 15px 28px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+      margin: 8px;
+    }
+
+    .primary {
+      background: white;
+      color: #e84372;
+      box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    }
+
+    .primary:hover {
+      transform: scale(1.08);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart-big {
+      font-size: 75px;
+      animation: pulsar 1.2s infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes pulsar {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    .progress {
+      height: 5px;
+      background: rgba(255,255,255,.25);
+      border-radius: 10px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: white;
+      transition: width .5s;
+    }
+
+    .yes-button {
+      background: #fff;
+      color: #e84372;
+      font-size: 19px;
+    }
+
+    .yes-button:hover {
+      transform: scale(1.1);
+    }
+
+    .no-button {
+      background: rgba(255,255,255,.2);
+      color: white;
+    }
+
+    .final-message {
+      font-size: 21px;
+      line-height: 1.8;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-style: italic;
+      opacity: .9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="hearts">
+    <span style="left:5%; animation-delay:0s;">❤️</span>
+    <span style="left:15%; animation-delay:2s;">💕</span>
+    <span style="left:30%; animation-delay:4s;">💗</span>
+    <span style="left:50%; animation-delay:1s;">❤️</span>
+    <span style="left:70%; animation-delay:3s;">💖</span>
+    <span style="left:85%; animation-delay:5s;">💕</span>
+    <span style="left:95%; animation-delay:2.5s;">❤️</span>
+  </div>
+
+  <main class="container">
+
+    <!-- TELA 1 -->
+    <section class="card" id="tela1">
+      <div class="heart-big">❤️</div>
+
+      <h2>Ei, MarcelinhaGameplays123 </h2>
+
+      <p>
+        Tenho uma missão pra ti, gatinha.
+        <br>
+        Não precisa pensar muito...
+      </p>
+
+      <button class="primary" onclick="proximaTela(2)">
+        Começar 💗
+      </button>
+    </section>
+
+
+    <!-- TELA 2 -->
+    <section class="card hidden" id="tela2">
+
+      <div class="progress">
+        <div class="progress-bar" style="width: 25%;"></div>
+      </div>
+
+      <h1>Primeira pergunta 👀</h1>
+
+      <p class="question">
+        Qual é a sua pessoa favorita pra conversar quando o dia está bom?
+      </p>
+
+      <button class="primary" onclick="proximaTela(3)">
+        Acho que você sabe... ❤️
+      </button>
+
+    </section>
+
+
+    <!-- TELA 3 -->
+    <section class="card hidden" id="tela3">
+
+      <div class="progress">
+        <div class="progress-bar" style="width: 50%;"></div>
+      </div>
+
+      <h1>Agora essa...</h1>
+
+      <p class="question">
+        Quem consegue melhorar seu humor mesmo estando longe?
+      </p>
+
+      <button class="primary" onclick="proximaTela(4)">
+        Você. 🥹❤️
+      </button>
+
+    </section>
+
+
+    <!-- TELA 4 -->
+    <section class="card hidden" id="tela4">
+
+      <div class="progress">
+        <div class="progress-bar" style="width: 75%;"></div>
+      </div>
+
+      <h1>Última pergunta...</h1>
+
+      <p class="question">
+        E quem você acha que está prestes a te fazer uma pergunta importante? 👀
+      </p>
+
+      <button class="primary" onclick="proximaTela(5)">
+        Não faço ideia... 👀
+      </button>
+
+    </section>
+
+
+    <!-- PEDIDO -->
+    <section class="card hidden" id="tela5">
+
+      <div class="heart-big">💗</div>
+
+      <h1>Então...</h1>
+
+      <p>
+        Tenho uma última pergunta.
+      </p>
+
+      <p class="question">
+        Quer deixar de ser só a minha pessoa favorita
+        e ser oficialmente a minha namorada?
+      </p>
+
+      <p>
+        A distância pode ser pela tela,
+        <br>
+        mas o que eu sinto por você é bem real. ❤️
+      </p>
+
+      <button class="yes-button" onclick="aceitou()">
+        SIM ❤️
+      </button>
+
+      <button class="yes-button" onclick="aceitou()">
+        SIM, ÓBVIO ❤️
+      </button>
+
+      <br>
+
+      <button class="no-button" id="noButton" onclick="fugir()">
+        Não 😶
+      </button>
+
+    </section>
+
+
+    <!-- FINAL -->
+    <section class="card hidden" id="telaFinal">
+
+      <div class="heart-big">💖</div>
+
+      <h1>EU SABIA! ❤️</h1>
+
+      <p class="final-message">
+        Então agora é oficial...
+        <br><br>
+
+        Você é minha namorada. ❤️
+        <br><br>
+
+        Talvez tudo isso tenha começado através
+        de uma tela, mas espero que seja só o começo
+        de algo muito maior.
+        <br><br>
+
+        Obrigado por escolher ficar comigo.
+      </p>
+
+      <p class="signature">
+        Com todo meu carinho ❤️
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <script>
+
+    function esconderTodas() {
+      document.querySelectorAll(".card").forEach(card => {
+        card.classList.add("hidden");
+      });
+    }
+
+    function proximaTela(numero) {
+      esconderTodas();
+
+      const tela = document.getElementById("tela" + numero);
+      tela.classList.remove("hidden");
+
+      tela.style.animation = "none";
+      tela.offsetHeight;
+      tela.style.animation = "aparecer 1s ease";
+    }
+
+    function aceitou() {
+      esconderTodas();
+
+      const final = document.getElementById("telaFinal");
+      final.classList.remove("hidden");
+
+      criarConfetes();
+    }
+
+    function fugir() {
+      const botao = document.getElementById("noButton");
+
+      const maxX = window.innerWidth - botao.offsetWidth - 30;
+      const maxY = window.innerHeight - botao.offsetHeight - 30;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      botao.style.position = "fixed";
+      botao.style.left = x + "px";
+      botao.style.top = y + "px";
+    }
+
+    function criarConfetes() {
+
+      const emojis = ["❤️", "💖", "💕", "💗", "💘", "✨", "🥰"];
+
+      for (let i = 0; i < 50; i++) {
+
+        const confete = document.createElement("span");
+
+        confete.innerHTML =
+          emojis[Math.floor(Math.random() * emojis.length)];
+
+        confete.style.position = "fixed";
+        confete.style.left = Math.random() * 100 + "vw";
+        confete.style.top = "-30px";
+        confete.style.fontSize = (15 + Math.random() * 25) + "px";
+        confete.style.zIndex = "9999";
+        confete.style.pointerEvents = "none";
+
+        document.body.appendChild(confete);
+
+        const duracao = 2 + Math.random() * 4;
+
+        confete.animate(
+          [
+            {
+              transform: "translateY(0) rotate(0deg)",
+              opacity: 1
+            },
+            {
+              transform:
+                `translateY(110vh) rotate(${360 + Math.random() * 720}deg)`,
+              opacity: 0
+            }
+          ],
+          {
+            duration: duracao * 1000,
+            easing: "linear"
+          }
+        );
+
+        setTimeout(() => {
+          confete.remove();
+        }, duracao * 1000);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
